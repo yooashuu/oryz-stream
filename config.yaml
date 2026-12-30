@@ -1,0 +1,27 @@
+# Public iframe settings. First enabled server is the default.
+# Duplicate a block to add a provider. Use a unique id. Never put secrets here.
+servers:
+  - id: cinemaos
+    name: Server 1
+    movie: "https://cinemaos.tech/player/{id}?theme=ffffff"
+    tv: "https://cinemaos.tech/player/{id}/{season}/{episode}?theme=ffffff"
+    tracker: cinemaos
+  - id: framextv
+    name: Server 2
+    movie: "https://framextv.tech/embed/{id}"
+    tv: "https://framextv.tech/embed/{id}/{season}/{episode}"
+  - id: vidking
+    name: Server 3
+    movie: "https://www.vidking.net/embed/movie/{id}?color=e50914&autoPlay=false"
+    tv: "https://www.vidking.net/embed/tv/{id}/{season}/{episode}?color=e50914&autoPlay=false"
+    resumeParam: progress
+  - id: screenscape
+    name: Server 4
+    movie: "https://screenscape.me/embed?tmdb={id}&type=movie"
+    tv: "https://screenscape.me/embed?tmdb={id}&type=tv&s={season}&e={episode}"
+    tracker: screenscape
+#  - id: extra
+#    name: My player
+#    enabled: false
+#    movie: "https://player.example.com/movie/{id}"
+#    tv: "https://player.example.com/tv/{id}/{season}/{episode}"

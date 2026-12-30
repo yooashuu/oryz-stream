@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+import { readFileSync } from "node:fs";
+import { parseServers } from "./lib/player-config.cjs";
+
+const servers = parseServers(readFileSync("config.yaml", "utf8"));
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -11,6 +15,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  env: { ORYZ_PLAYERS: JSON.stringify(servers) },
   async headers() {
     return [
       {
